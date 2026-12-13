@@ -216,6 +216,8 @@ async function convertHostToSSHProfile (host: string, settings: Record<string, s
                 if (typeof basicString === 'string') {
                     if (targetName === SSHProfilePropertyNames.JumpHost) {
                         options[targetName] = await deriveID(basicString)
+                    } else if (targetName === SSHProfilePropertyNames.Host) {
+                        options[targetName] = basicString.replace(/%[%h]/g, token => token === '%%' ? '%' : host)
                     } else {
                         options[targetName] = basicString
                     }
